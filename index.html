@@ -26,7 +26,7 @@
 <body>
 <header><div><h1>Politique de confidentialité — DevisClair</h1><p>Application Android d'analyse de devis d'artisan</p></div></header>
 <main>
-<p class="maj"><strong>Dernière mise à jour : 18 décembre 2026</strong></p>
+<p class="maj"><strong>Dernière mise à jour : 19 décembre 2026</strong></p>
 <p>DevisClair est une application Android éditée par <strong>Martin Cedric</strong>, éditeur non professionnel (SIRET : néant), 2 impasse Boris Vian, 11590 Cuxac-d'Aude (« nous », « l'Éditeur »). Contact : <strong>atelierlecture11@gmail.com</strong>.</p>
 <p>Cette politique explique quelles données sont traitées quand vous utilisez DevisClair, pourquoi, combien de temps et quels sont vos droits.</p>
 <h2>1. Principe général</h2>
@@ -43,8 +43,10 @@
 <tr><td>Portefeuille : solde de crédits, essai gratuit utilisé, offre de bienvenue utilisée, code de restauration</td><td>Généré côté serveur par l'application et RevenueCat</td><td>Gestion des déblocages, de l'essai unique et de la restauration des crédits</td></tr>
 <tr><td>Historique des achats (produit acheté, identifiant de transaction, date, boutique, environnement)</td><td>Google Play et RevenueCat (webhook)</td><td>Créditer ou débiter les crédits, lutter contre la fraude, gérer les remboursements</td></tr>
 <tr><td>Identifiant pseudonymisé de l'appareil (hachage SHA-256 de l'Android ID, sans lien avec votre identité)</td><td>Généré par l'application</td><td>Essai gratuit unique, rattachement du portefeuille, identifiant d'utilisateur RevenueCat</td></tr>
+<tr><td>Clé d'accès de l'appareil (second hachage SHA-256 de l'Android ID, envoyé uniquement à notre serveur, qui n'en conserve que l'empreinte)</td><td>Générée par l'application</td><td>Protéger l'accès à votre portefeuille et à vos analyses</td></tr>
 <tr><td>Signalements d'un résultat IA (motif, précisions, identifiant d'analyse)</td><td>Saisis par vous dans l'application</td><td>Vérification et amélioration du service</td></tr>
-<tr><td>Traces techniques de limitation de débit (empreinte SHA-256 de l'adresse IP, horodatage)</td><td>Générées par le serveur</td><td>Sécurité et prévention des abus</td></tr>
+<tr><td>Traces techniques de limitation de débit et journal des essais gratuits (empreinte SHA-256 de l'adresse IP, identifiant pseudonymisé, horodatage)</td><td>Générées par le serveur</td><td>Sécurité et prévention des abus</td></tr>
+<tr><td>Données techniques de supervision (message et pile d'erreur, version de l'application, modèle d'appareil, identifiant pseudonymisé)</td><td>Générées en cas d'erreur si la supervision Sentry est activée</td><td>Détecter et corriger les bugs, améliorer la stabilité</td></tr>
 </tbody>
 </table>
 <p>L'application accède à l'appareil photo et à vos photos uniquement lorsque vous lancez une analyse. Elle n'accède pas à votre position, à vos contacts, à votre microphone ni à vos fichiers en dehors du document que vous sélectionnez.</p>
@@ -53,6 +55,7 @@
 <h2>4. Stockage local et côté serveur</h2>
 <p>Le code postal, l'historique local des analyses (aperçu et résultat téléchargé), le consentement, le drapeau de l'offre de bienvenue et l'identifiant pseudonymisé sont enregistrés <strong>sur votre appareil</strong>. Vous pouvez supprimer un devis à tout moment depuis l'écran d'accueil. La désinstallation ou l'effacement des données de l'application efface ces données locales.</p>
 <p>Le solde de crédits, le statut de l'essai gratuit et de l'offre de bienvenue, le code de restauration et les analyses complètes sont conservés dans notre base <strong>Supabase</strong>, rattachés à votre identifiant pseudonymisé. Les analyses complètes et les signalements sont supprimés automatiquement au-delà de <strong>12 mois</strong>. Le journal des achats et remboursements est conservé <strong>24 mois</strong> ; les traces de limitation de débit <strong>2 jours</strong>. Votre portefeuille est conservé tant que vous utilisez le service, puis supprimé sur demande.</p>
+<p>Vous pouvez demander la suppression directement dans l'application : <strong>« Mes crédits » &gt; « Supprimer mes données »</strong>. Cette action efface vos analyses, signalements, l'historique local et le consentement. Votre portefeuille est vidé et vos crédits restants sont perdus ; l'essai gratuit et l'offre de bienvenue restent marqués comme utilisés (marqueur pseudonymisé anti-abus) afin qu'une suppression ne permette pas de réobtenir un essai gratuit. Le journal des achats et remboursements est conservé 24 mois pour la gestion des remboursements et la prévention de la fraude. Vous pouvez aussi effectuer cette demande par e-mail.</p>
 <p>Si vous réinstallez l'application sur le même appareil, l'identifiant pseudonymisé est recalculé à l'identique et votre portefeuille est retrouvé. Sur un autre appareil, vous pouvez restaurer votre portefeuille avec le <strong>code de restauration</strong> affiché dans l'application. Le code est un secret d'accès : ne le communiquez pas à un tiers.</p>
 <h2>5. Transmission pour analyse</h2>
 <p>Pour produire l'analyse, les images du devis et le code postal sont envoyés :</p>
@@ -62,27 +65,30 @@
 </ol>
 <p>Ces données sont utilisées uniquement pour répondre à votre demande d'analyse. L'aperçu est renvoyé à l'application et l'analyse complète est enregistrée dans notre base Supabase comme indiqué au point 4. Les images du devis ne sont pas conservées par nos fonctions serveur ; elles peuvent figurer dans des journaux d'exécution temporaires ou être traitées par DeepSeek selon ses propres politiques. Ces données ne servent ni à la publicité ni au profilage.</p>
 <p>Le transfert vers DeepSeek, situé hors de l'Union européenne, est fondé sur votre <strong>consentement explicite</strong> (article 49.1.a du RGPD) et est nécessaire à l'exécution du service que vous demandez. N'envoyez pas de devis contenant des données que vous ne souhaitez pas transmettre à un service d'IA.</p>
+<h3>5.1 Supervision technique (Sentry)</h3>
+<p>Si la supervision Sentry est activée par l'éditeur (variable <code>EXPO_PUBLIC_SENTRY_DSN</code> définie), des données techniques — message et pile d'erreur, version de l'application, modèle d'appareil — et l'identifiant pseudonymisé de l'appareil sont transmis à <strong>Sentry</strong>, qui agit comme sous-traitant pour détecter et corriger les anomalies. Aucun contenu de devis n'est volontairement ajouté à ces événements. Si Sentry n'est pas activé, aucune donnée n'est envoyée à ce service.</p>
 <h2>6. Achats intégrés</h2>
 <p>Les paiements sont traités exclusivement par <strong>Google Play</strong>. Nous ne recevons ni ne stockons vos données bancaires. <strong>RevenueCat</strong> nous transmet un identifiant anonyme d'application, le produit acheté, l'identifiant de transaction et l'état des achats afin de créditer les crédits, de valider les déblocages et de traiter les remboursements. Les crédits sont gérés côté serveur : l'application ne peut pas se les attribuer elle-même.</p>
 <h2>7. Bases légales (RGPD)</h2>
 <ul>
 <li>Consentement (article 6.1.a et article 49.1.a du RGPD) : transfert des images du devis à DeepSeek situé hors Union européenne, pour l'analyse par IA.</li>
 <li>Exécution du service demandé (article 6.1.b du RGPD) : analyse du devis, gestion du portefeuille, des crédits et des achats.</li>
-<li>Intérêt légitime (article 6.1.f) : sécurité, prévention de la fraude, limitation des abus et amélioration du service.</li>
+<li>Intérêt légitime (article 6.1.f) : sécurité, prévention de la fraude, limitation des abus, supervision technique des erreurs (Sentry) et amélioration du service.</li>
 <li>Obligations légales (article 6.1.c) : conservation des justificatifs de paiement par Google Play et RevenueCat.</li>
 </ul>
 <h2>8. Durée de conservation</h2>
 <ul>
 <li>Données locales : jusqu'à leur suppression par vous ou la désinstallation de l'application.</li>
 <li>Images et code postal envoyés pour analyse : traités le temps de la requête ; l'analyse complète et les signalements sont conservés côté Supabase au maximum 12 mois, avec suppression automatique.</li>
-<li>Portefeuille (crédits, essai, promo, code de restauration) : conservé tant que le service est utilisé, puis supprimé sur demande.</li>
+<li>Portefeuille (crédits, essai, promo, code de restauration) : conservé tant que le service est utilisé, puis vidé sur demande ; un marqueur pseudonymisé d'essai/promo utilisé est conservé pour prévenir les abus.</li>
 <li>Journal des achats et remboursements : 24 mois ; traces de limitation de débit : 2 jours.</li>
+<li>Événements de supervision Sentry : selon la durée de conservation configurée sur le compte Sentry de l'éditeur, uniquement si la supervision est activée.</li>
 <li>Données d'achat : conservées par Google Play et RevenueCat selon leurs durées légales et contractuelles.</li>
 </ul>
 <h2>9. Vos droits</h2>
-<p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité. Pour l'exercer, écrivez à <strong>atelierlecture11@gmail.com</strong>. Vous pouvez aussi introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>
+<p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité. L'effacement de vos analyses, signalements et de l'historique local est disponible directement dans l'application (<strong>« Mes crédits » &gt; « Supprimer mes données »</strong>). Pour exercer les autres droits ou demander une suppression complémentaire, écrivez à <strong>atelierlecture11@gmail.com</strong>. Vous pouvez aussi introduire une réclamation auprès de la CNIL (www.cnil.fr).</p>
 <h2>10. Sécurité</h2>
-<p>Les échanges avec nos serveurs sont chiffrés (HTTPS/TLS). Les crédits, l'essai gratuit et le déblocage des analyses sont vérifiés côté serveur par des fonctions atomiques ; la clé publique de l'application ne donne aucun accès direct aux données. Les identifiants d'appareil et les adresses IP de limitation de débit sont pseudonymisés par hachage. Aucun système n'étant infaillible, nous ne pouvons garantir une sécurité absolue.</p>
+<p>Les échanges avec nos serveurs sont chiffrés (HTTPS/TLS). Les crédits, l'essai gratuit et le déblocage des analyses sont vérifiés côté serveur par des fonctions atomiques ; la clé publique de l'application ne donne aucun accès direct aux données. Les identifiants d'appareil et les adresses IP de limitation de débit sont pseudonymisés par hachage. La supervision Sentry, lorsqu'elle est activée, est configurée sans collecte volontaire de données personnelles (<code>sendDefaultPii: false</code>) et ne reçoit que l'identifiant pseudonymisé. Aucun système n'étant infaillible, nous ne pouvons garantir une sécurité absolue.</p>
 <h2>11. Contenu généré par IA</h2>
 <p>Les analyses, scores, fourchettes de prix et messages de négociation sont générés automatiquement par une intelligence artificielle. Ils ne constituent ni un conseil juridique ni un chiffrage contractuel et peuvent être inexacts. Chaque résultat affiche un lien « Signaler un problème dans ce résultat » permettant de nous signaler un contenu inexact, un prix erroné, un conseil juridique dangereux ou un contenu inapproprié. Les signalements sont conservés 12 mois maximum et servent à vérifier et améliorer le service.</p>
 <h2>12. Mineurs</h2>
