@@ -26,7 +26,7 @@
 <body>
 <header><div><h1>Politique de confidentialité — DevisClair</h1><p>Application Android d'analyse de devis d'artisan</p></div></header>
 <main>
-<p class="maj"><strong>Dernière mise à jour : 19 décembre 2026</strong></p>
+<p class="maj"><strong>Dernière mise à jour : 20 décembre 2026</strong></p>
 <p>DevisClair est une application Android éditée par <strong>Martin Cedric</strong>, éditeur non professionnel (SIRET : néant), 2 impasse Boris Vian, 11590 Cuxac-d'Aude (« nous », « l'Éditeur »). Contact : <strong>atelierlecture11@gmail.com</strong>.</p>
 <p>Cette politique explique quelles données sont traitées quand vous utilisez DevisClair, pourquoi, combien de temps et quels sont vos droits.</p>
 <h2>1. Principe général</h2>
@@ -60,7 +60,7 @@
 <h2>5. Transmission pour analyse</h2>
 <p>Pour produire l'analyse, les images du devis et le code postal sont envoyés :</p>
 <ol>
-<li>à notre fonction serveur hébergée chez <strong>Supabase</strong>, dans la région <strong>Irlande — eu-west-1</strong> (Union européenne) ;</li>
+<li>à notre fonction serveur hébergée chez <strong>Supabase</strong>. Notre base de données est située dans la région <strong>Irlande — eu-west-1</strong> (Union européenne). Les fonctions serveur s'exécutent dans la région Supabase la plus proche de l'appareil qui les appelle, ce qui correspond en pratique à l'Europe pour les utilisateurs de l'Union européenne ;</li>
 <li>puis à <strong>DeepSeek</strong> (API <code>api.deepseek.com</code>, société établie en Chine), qui réalise l'analyse par intelligence artificielle.</li>
 </ol>
 <p>Ces données sont utilisées uniquement pour répondre à votre demande d'analyse. L'aperçu est renvoyé à l'application et l'analyse complète est enregistrée dans notre base Supabase comme indiqué au point 4. Les images du devis ne sont pas conservées par nos fonctions serveur ; elles peuvent figurer dans des journaux d'exécution temporaires ou être traitées par DeepSeek selon ses propres politiques. Ces données ne servent ni à la publicité ni au profilage.</p>
@@ -68,7 +68,8 @@
 <h3>5.1 Supervision technique (Sentry)</h3>
 <p>Si la supervision Sentry est activée par l'éditeur (variable <code>EXPO_PUBLIC_SENTRY_DSN</code> définie), des données techniques — message et pile d'erreur, version de l'application, modèle d'appareil — et l'identifiant pseudonymisé de l'appareil sont transmis à <strong>Sentry</strong>, qui agit comme sous-traitant pour détecter et corriger les anomalies. Aucun contenu de devis n'est volontairement ajouté à ces événements. Si Sentry n'est pas activé, aucune donnée n'est envoyée à ce service.</p>
 <h2>6. Achats intégrés</h2>
-<p>Les paiements sont traités exclusivement par <strong>Google Play</strong>. Nous ne recevons ni ne stockons vos données bancaires. <strong>RevenueCat</strong> nous transmet un identifiant anonyme d'application, le produit acheté, l'identifiant de transaction et l'état des achats afin de créditer les crédits, de valider les déblocages et de traiter les remboursements. Les crédits sont gérés côté serveur : l'application ne peut pas se les attribuer elle-même.</p>
+<p>Les paiements sont traités exclusivement par <strong>Google Play</strong>. Nous ne recevons ni ne stockons vos données bancaires. <strong>RevenueCat</strong> nous transmet un identifiant anonyme d'application, le produit acheté, l'identifiant de transaction et l'état des achats afin de créditer les crédits, de valider les déblocages et de traiter les remboursements. Les notifications d'achat de RevenueCat peuvent être reçues par une fonction serveur exécutée hors de l'Union européenne ; elles ne contiennent que l'identifiant pseudonymisé, le produit, l'identifiant de transaction et la date d'achat. Les crédits sont gérés côté serveur : l'application ne peut pas se les attribuer elle-même.</p>
+<p>Les remboursements se demandent auprès de <strong>Google Play</strong>. Lorsqu'un remboursement est accordé, les crédits correspondants sont retirés automatiquement de votre portefeuille ; s'ils ont déjà été utilisés, ils ne peuvent pas être restitués.</p>
 <h2>7. Bases légales (RGPD)</h2>
 <ul>
 <li>Consentement (article 6.1.a et article 49.1.a du RGPD) : transfert des images du devis à DeepSeek situé hors Union européenne, pour l'analyse par IA.</li>
