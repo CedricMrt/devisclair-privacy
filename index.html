@@ -26,11 +26,11 @@
 <body>
 <header><div><h1>Politique de confidentialité — DevisClair</h1><p>Application Android d'analyse de devis de prestations et d'achats</p></div></header>
 <main>
-<p class="maj"><strong>Dernière mise à jour : 25 décembre 2026</strong></p>
+<p class="maj"><strong>Dernière mise à jour : 30 décembre 2026</strong></p>
 <p>DevisClair est une application Android éditée par <strong>Martin Cedric</strong>, éditeur non professionnel (SIRET : néant), 2 impasse Boris Vian, 11590 Cuxac-d'Aude (« nous », « l'Éditeur »). Contact : <strong>atelierlecture11@gmail.com</strong>.</p>
 <p>Cette politique explique quelles données sont traitées quand vous utilisez DevisClair, pourquoi, combien de temps et quels sont vos droits.</p>
 <h2>1. Principe général</h2>
-<p>DevisClair analyse un devis de prestation ou d'achat que vous fournissez (photo ou PDF) afin d'estimer sa conformité légale, de comparer les prix au marché local et de proposer un message de négociation. Les résultats sont générés par une intelligence artificielle et peuvent contenir des erreurs : ils sont fournis à titre indicatif.</p>
+<p>DevisClair analyse un devis de prestation ou d'achat que vous fournissez (photo ou PDF) afin d'estimer sa conformité légale et, quand c'est possible, de comparer les prix à des repères, puis de proposer un message de négociation. Les résultats sont générés par une intelligence artificielle et peuvent contenir des erreurs : ils sont fournis à titre indicatif.</p>
 <p>L'application <strong>ne demande aucun compte</strong> et ne collecte <strong>ni nom, ni prénom, ni adresse e-mail, ni numéro de téléphone, ni identifiant publicitaire</strong>. Les images d'un devis peuvent toutefois contenir des données personnelles (votre nom, votre adresse, celles du professionnel) : elles sont traitées uniquement pour produire l'analyse.</p>
 <h2>2. Données traitées</h2>
 <table>
@@ -38,7 +38,7 @@
 <tbody>
 <tr><td>Pays (France ou Belgique)</td><td>Choisi par vous</td><td>Choisir le cadre juridique, la devise et le registre d'entreprise</td></tr>
 <tr><td>Code postal (5 chiffres en France, 4 en Belgique)</td><td>Saisi par vous</td><td>Situer le marché local pour l'analyse</td></tr>
-<tr><td>Images du devis (photo ou 4 premières pages du PDF converties en JPEG)</td><td>Appareil photo, galerie ou fichier PDF choisi par vous</td><td>Analyse du devis par l'IA, après votre consentement explicite</td></tr>
+<tr><td>Images du devis (photo ou 6 premières pages du PDF converties en JPEG)</td><td>Appareil photo, galerie ou fichier PDF choisi par vous</td><td>Analyse du devis par l'IA, après votre consentement explicite</td></tr>
 <tr><td>Résultat de l'analyse (métier, montant TTC, score, postes, oublis, message de négociation)</td><td>Généré par l'analyse</td><td>Affichage, conservation serveur 12 mois maximum, historique local, copie du message</td></tr>
 <tr><td>Consentement au transfert pour analyse (date d'acceptation)</td><td>Enregistré sur votre appareil</td><td>Preuve du consentement, affichage de la demande une seule fois</td></tr>
 <tr><td>Portefeuille : solde de crédits, essai gratuit utilisé, offre de bienvenue utilisée, code de restauration</td><td>Généré côté serveur par l'application et RevenueCat</td><td>Gestion des déblocages, de l'essai unique et de la restauration des crédits</td></tr>
@@ -62,7 +62,7 @@
 <p>Pour produire l'analyse, les images du devis et le code postal sont envoyés :</p>
 <ol>
 <li>à notre fonction serveur hébergée chez <strong>Supabase</strong>. Notre base de données est située dans la région <strong>Irlande — eu-west-1</strong> (Union européenne). Les fonctions serveur s'exécutent dans la région Supabase la plus proche de l'appareil qui les appelle, ce qui correspond en pratique à l'Europe pour les utilisateurs de l'Union européenne ;</li>
-<li>puis à <strong>Mistral AI</strong> (API <code>api.eu.mistral.ai</code>, société française), qui réalise l'analyse par intelligence artificielle via son endpoint régional européen. L'inférence est traitée dans des centres de données situés dans l'Union européenne et l'AELE.</li>
+<li>puis à <strong>Mistral AI</strong> (API <code>api.eu.mistral.ai</code>, société française), qui réalise l'analyse par intelligence artificielle via son endpoint régional européen. L'inférence est traitée dans des centres de données situés dans l'Union européenne.</li>
 </ol>
 <p>Ces données sont utilisées uniquement pour répondre à votre demande d'analyse. L'aperçu est renvoyé à l'application et l'analyse complète est enregistrée dans notre base Supabase comme indiqué au point 4. Les images du devis ne sont pas conservées par nos fonctions serveur ; elles peuvent figurer dans des journaux d'exécution temporaires ou être traitées par Mistral AI selon ses propres politiques. Ces données ne servent ni à la publicité ni au profilage.</p>
 <p>L'analyse est réalisée par Mistral AI via son endpoint régional européen : les images et le code postal sont traités dans l'Union européenne et ne sont pas transférés hors de l'Union européenne pour cette analyse. Votre <strong>consentement explicite</strong> (article 6.1.a du RGPD) reste la base de l'envoi de vos images à un service d'IA. N'envoyez pas de devis contenant des données que vous ne souhaitez pas transmettre à un service d'IA.</p>
